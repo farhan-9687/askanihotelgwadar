@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Askani Hotel</title>
+  <meta name="description" content="Askani Hotel: comfortable rooms and a warm welcome. Send a booking request online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --plum: #2A1730;
+      --plum-soft: #3C2444;
+      --brass: #B8913A;
+      --brass-light: #D9B867;
+      --paper: #EEF0EC;
+      --sage: #8FA399;
+      --ink: #2A1730;
+      --muted: #5E5263;
+      --display: "Bodoni Moda", "Didot", Georgia, serif;
+      --body: "Jost", "Futura", "Century Gothic", Arial, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body); font-size: 1.0625rem; line-height: 1.65; color: var(--ink); background: var(--paper); }
+    img, svg { display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--brass-light); outline-offset: 3px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+    /* Header */
+    .site-header { background: var(--plum); color: var(--paper); }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .brand { font-family: var(--display); font-size: 1.5rem; text-decoration: none; }
+    .site-nav { display: flex; align-items: center; gap: 30px; }
+    .site-nav a { text-decoration: none; font-size: 0.98rem; color: #D8CFDB; }
+    .site-nav a:hover { color: #fff; }
+    .site-nav .nav-book { color: var(--plum); background: var(--brass-light); padding: 9px 20px; border-radius: 999px; font-weight: 500; }
+    .site-nav .nav-book:hover { color: var(--plum); background: #E6C97F; }
+
+    /* Hero */
+    .hero { background: var(--plum); color: var(--paper); padding: 56px 0 96px; overflow: hidden; }
+    .hero .wrap { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 48px; align-items: center; }
+    .hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(3.4rem, 9vw, 7.4rem); line-height: 0.95; letter-spacing: -0.01em; }
+    .hero h1 em { display: block; font-style: italic; color: var(--brass-light); }
+    .hero-intro { max-width: 30em; margin-top: 28px; font-size: 1.2rem; color: #D8CFDB; }
+
+    .quick-book { margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: end; max-width: 640px; }
+    .quick-book label { display: block; font-size: 0.85rem; color: #BFB3C4; margin-bottom: 6px; }
+    .quick-book input, .quick-book select {
+      width: 100%; height: 48px; padding: 0 12px; font: inherit; font-size: 0.98rem;
+      color: var(--paper); background: var(--plum-soft); border: 1px solid #5B4363; border-radius: 6px;
+    }
+    .quick-book input::-webkit-calendar-picker-indicator { filter: invert(0.85); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px;
+      font: inherit; font-weight: 500; border: 0; border-radius: 999px; cursor: pointer; text-decoration: none;
+      background: var(--brass-light); color: var(--plum);
+    }
+    .btn:hover { background: #E6C97F; }
+
+    .key-tag { width: min(100%, 300px); margin: 0 auto; transform-origin: 50% 8%; animation: swing 2.4s ease-out 0.3s both; }
+    @keyframes swing {
+      0% { transform: rotate(14deg); }
+      35% { transform: rotate(-8deg); }
+      65% { transform: rotate(4deg); }
+      100% { transform: rotate(-2deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { .key-tag { animation: none; transform: rotate(-2deg); } html { scroll-behavior: auto; } }
+
+    /* Sections */
+    .section { padding: 104px 0; }
+    .section-head { max-width: 640px; margin-bottom: 52px; }
+    .section-head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; }
+    .section-head p { margin-top: 14px; color: var(--muted); }
+
+    /* Rooms */
+    .rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .room-photo { aspect-ratio: 4 / 3; background: var(--sage); border-radius: 160px 160px 6px 6px; display: grid; place-items: center; overflow: hidden; }
+    .room-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .room-photo svg { width: 46%; stroke: var(--plum); fill: none; stroke-width: 1.4; opacity: 0.75; }
+    .room h3 { font-family: var(--display); font-weight: 600; font-size: 1.55rem; margin: 22px 0 6px; }
+    .room p { color: var(--muted); }
+    .room .price { margin-top: 12px; color: var(--ink); font-weight: 500; }
+
+    /* Facilities */
+    .facilities-section { background: #E3E7E1; }
+    .facilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 48px; list-style: none; }
+    .facilities li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; }
+    .facilities svg { width: 34px; height: 34px; stroke: var(--brass); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .facilities strong { display: block; font-weight: 500; font-size: 1.08rem; }
+    .facilities span { color: var(--muted); font-size: 0.98rem; }
+
+    /* Location */
+    .location .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .address { font-family: var(--display); font-size: 1.6rem; line-height: 1.4; font-style: normal; margin: 8px 0 28px; }
+    .btn-outline { background: transparent; color: var(--plum); border: 1.5px solid var(--plum); }
+    .btn-outline:hover { background: var(--plum); color: var(--paper); }
+    .map-panel { aspect-ratio: 1 / 1; border-radius: 6px; background:
+        linear-gradient(90deg, rgba(42,23,48,0.08) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(rgba(42,23,48,0.08) 1px, transparent 1px) 0 0 / 44px 44px,
+        #E3E7E1; position: relative; }
+    .map-panel svg { position: absolute; left: 50%; top: 50%; width: 64px; transform: translate(-50%, -80%); }
+
+    /* Booking */
+    .booking { background: var(--plum); color: var(--paper); }
+    .booking .section-head p { color: #BFB3C4; }
+    .booking-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; max-width: 760px; }
+    .booking-form .full { grid-column: 1 / -1; }
+    .booking-form label { display: block; font-size: 0.92rem; color: #D8CFDB; margin-bottom: 6px; }
+    .booking-form input, .booking-form select, .booking-form textarea {
+      width: 100%; padding: 12px 14px; font: inherit; color: var(--paper);
+      background: var(--plum-soft); border: 1px solid #5B4363; border-radius: 6px;
+    }
+    .booking-form textarea { min-height: 120px; resize: vertical; }
+    .booking-form input::-webkit-calendar-picker-indicator { filter: invert(0.85); }
+    .form-note { font-size: 0.9rem; color: #BFB3C4; margin-top: 4px; }
+    .hidden-field { position: absolute; left: -9999px; }
+
+    /* Footer */
+    .site-footer { background: #1E1023; color: #BFB3C4; padding: 40px 0; font-size: 0.95rem; }
+    .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    .site-footer .brand { color: var(--paper); font-size: 1.25rem; }
+
+    @media (max-width: 900px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .key-tag { width: 200px; }
+      .quick-book { grid-template-columns: 1fr 1fr; }
+      .quick-book .btn { grid-column: 1 / -1; }
+      .rooms, .facilities { grid-template-columns: 1fr; }
+      .location .wrap { grid-template-columns: 1fr; }
+      .site-nav a:not(.nav-book) { display: none; }
+    }
+    @media (max-width: 560px) {
+      .booking-form { grid-template-columns: 1fr; }
+      .section { padding: 72px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="#" class="brand">Askani Hotel</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#rooms">Rooms</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#location">Location</a>
+        <a href="#book" class="nav-book">Book a stay</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Askani <em>Hotel</em></h1>
+        <p class="hero-intro">Comfortable rooms, a warm welcome and a calm place to rest after a long day.</p>
+
+        <form class="quick-book" id="quick-book">
+          <div>
+            <label for="q-checkin">Check-in</label>
+            <input type="date" id="q-checkin" required>
+          </div>
+          <div>
+            <label for="q-checkout">Check-out</label>
+            <input type="date" id="q-checkout" required>
+          </div>
+          <div>
+            <label for="q-guests">Guests</label>
+            <select id="q-guests">
+              <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option>
+            </select>
+          </div>
+          <button type="submit" class="btn">Check availability</button>
+        </form>
+      </div>
+
+      <!-- Signature element: a hotel room key tag -->
+      <svg class="key-tag" viewBox="0 0 300 540" role="img" aria-label="Askani Hotel room key tag">
+        <defs>
+          <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#E2C47A"/>
+            <stop offset="0.5" stop-color="#B8913A"/>
+            <stop offset="1" stop-color="#8E6C25"/>
+          </linearGradient>
+        </defs>
+        <circle cx="150" cy="38" r="26" fill="none" stroke="#D9B867" stroke-width="7"/>
+        <path d="M150 64 V100" stroke="#D9B867" stroke-width="7" stroke-linecap="round"/>
+        <path d="M150 78 C232 78 252 120 252 172 L252 392 C252 446 204 482 150 520 C96 482 48 446 48 392 L48 172 C48 120 68 78 150 78 Z" fill="url(#brass)"/>
+        <path d="M150 92 C222 92 238 128 238 174 L238 390 C238 438 196 470 150 504 C104 470 62 438 62 390 L62 174 C62 128 78 92 150 92 Z" fill="none" stroke="#2A1730" stroke-opacity="0.35" stroke-width="1.5"/>
+        <circle cx="150" cy="122" r="13" fill="#2A1730"/>
+        <text x="150" y="250" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-style="italic" font-size="50" fill="#2A1730">Askani</text>
+        <text x="150" y="292" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-size="17" letter-spacing="9" fill="#2A1730">HOTEL</text>
+        <line x1="112" y1="322" x2="188" y2="322" stroke="#2A1730" stroke-opacity="0.5" stroke-width="1.5"/>
+        <text x="150" y="380" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-size="44" fill="#2A1730">101</text>
+        <text x="150" y="440" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-size="11" fill="#2A1730" fill-opacity="0.75">Please return to reception</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section" id="rooms">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Rooms</h2>
+        <p>Choose the room that suits your stay. Send us a booking request and we will confirm availability and the price.</p>
+      </div>
+      <div class="rooms">
+        <!-- EDIT: replace each <svg> below with <img src="your-photo.jpg" alt="..."> once you have room photos -->
+        <article class="room">
+          <div class="room-photo">
+            <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="10" y="18" width="44" height="14" rx="2"/><rect x="14" y="12" width="14" height="7" rx="2"/><path d="M8 32v8M56 32v8M8 36h48"/></svg>
+          </div>
+          <h3>Single room</h3>
+          <!-- EDIT: room description -->
+          <p>A quiet room with a single bed, ideal for one guest.</p>
+          <p class="price">Price on request</p>
+        </article>
+        <article class="room">
+          <div class="room-photo">
+            <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="6" y="18" width="52" height="14" rx="2"/><rect x="10" y="12" width="18" height="7" rx="2"/><rect x="36" y="12" width="18" height="7" rx="2"/><path d="M4 32v8M60 32v8M4 36h56"/></svg>
+          </div>
+          <h3>Double room</h3>
+          <!-- EDIT: room description -->
+          <p>A comfortable room with a double bed for two guests.</p>
+          <p class="price">Price on request</p>
+        </article>
+        <article class="room">
+          <div class="room-photo">
+            <svg viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="20" width="34" height="12" rx="2"/><rect x="5" y="14" width="12" height="7" rx="2"/><rect x="20" y="14" width="12" height="7" rx="2"/><rect x="40" y="22" width="22" height="10" rx="2"/><rect x="43" y="17" width="10" height="6" rx="2"/><path d="M2 32v8M36 32v8M40 32v8M62 32v8M2 36h60"/></svg>
+          </div>
+          <h3>Family room</h3>
+          <!-- EDIT: room description -->
+          <p>Space for families or small groups travelling together.</p>
+          <p class="price">Price on request</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section facilities-section" id="facilities">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Facilities</h2>
+        <p>Everything you need for an easy stay.</p>
+      </div>
+      <!-- EDIT: keep only the facilities the hotel really offers -->
+      <ul class="facilities">
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13a17 17 0 0 1 24 0M8 17.5a11 11 0 0 1 16 0M12 22a5 5 0 0 1 8 0"/><circle cx="16" cy="26" r="1.2"/></svg>
+          <div><strong>Free Wi-Fi</strong><span>Stay connected in your room.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 14h18v6a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z"/><path d="M24 16h2a3 3 0 0 1 0 6h-2.5M11 5c0 2 2 2 2 4M17 5c0 2 2 2 2 4"/></svg>
+          <div><strong>Breakfast</strong><span>Start the day with breakfast at the hotel.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/></svg>
+          <div><strong>24-hour reception</strong><span>Someone is always there to help.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="3"/><path d="M12 23V9h5a4 4 0 0 1 0 8h-5"/></svg>
+          <div><strong>Parking</strong><span>Parking for guests arriving by car.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24M6 10l20 12M26 10L6 22"/></svg>
+          <div><strong>Air conditioning</strong><span>Keep your room at the right temperature.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20l22-8M10 18l-3-6M18 15l-2-7 3-1 5 6M12 24h14"/></svg>
+          <div><strong>Airport pickup</strong><span>Ask us to arrange a ride from the airport.</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section location" id="location">
+    <div class="wrap">
+      <div>
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2>Location</h2>
+        </div>
+        <!-- EDIT: the hotel's real address -->
+        <address class="address">Street address<br>City, Country</address>
+        <!-- EDIT: paste the hotel's Google Maps link in href -->
+        <a class="btn btn-outline" href="#" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <div class="map-panel" aria-hidden="true">
+        <svg viewBox="0 0 48 64"><path d="M24 2C12 2 3 11 3 23c0 16 21 39 21 39s21-23 21-39C45 11 36 2 24 2z" fill="#2A1730"/><circle cx="24" cy="23" r="8" fill="#D9B867"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section booking" id="book">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Book a stay</h2>
+        <p>Send us your dates and we will reply by email to confirm availability and the price.</p>
+      </div>
+      <form class="booking-form" id="booking-form" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="booking">
+        <p class="hidden-field"><label>Leave this empty <input name="bot-field"></label></p>
+        <div>
+          <label for="b-name">Full name</label>
+          <input type="text" id="b-name" name="name" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="b-email">Email</label>
+          <input type="email" id="b-email" name="email" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="b-checkin">Check-in</label>
+          <input type="date" id="b-checkin" name="checkin" required>
+        </div>
+        <div>
+          <label for="b-checkout">Check-out</label>
+          <input type="date" id="b-checkout" name="checkout" required>
+        </div>
+        <div>
+          <label for="b-guests">Guests</label>
+          <select id="b-guests" name="guests">
+            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option>
+          </select>
+        </div>
+        <div>
+          <label for="b-room">Room</label>
+          <select id="b-room" name="room">
+            <option>Single room</option><option selected>Double room</option><option>Family room</option><option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="b-phone">Phone or WhatsApp (optional)</label>
+          <input type="tel" id="b-phone" name="phone" autocomplete="tel">
+        </div>
+        <div class="full">
+          <label for="b-message">Message (optional)</label>
+          <textarea id="b-message" name="message"></textarea>
+        </div>
+        <div class="full">
+          <button type="submit" class="btn">Send booking request</button>
+          <p class="form-note">This is a request, not a confirmed booking. We will email you to confirm.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="#" class="brand">Askani Hotel</a>
+      <span>&copy; 2026 Askani Hotel</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var today = new Date().toISOString().split("T")[0];
+      ["q-checkin", "q-checkout", "b-checkin", "b-checkout"].forEach(function (id) {
+        document.getElementById(id).min = today;
+      });
+
+      function linkDates(inId, outId) {
+        var inEl = document.getElementById(inId), outEl = document.getElementById(outId);
+        inEl.addEventListener("change", function () {
+          outEl.min = inEl.value || today;
+          if (outEl.value && outEl.value <= inEl.value) outEl.value = "";
+        });
+      }
+      linkDates("q-checkin", "q-checkout");
+      linkDates("b-checkin", "b-checkout");
+
+      document.getElementById("quick-book").addEventListener("submit", function (e) {
+        e.preventDefault();
+        document.getElementById("b-checkin").value = document.getElementById("q-checkin").value;
+        document.getElementById("b-checkout").value = document.getElementById("q-checkout").value;
+        document.getElementById("b-guests").value = document.getElementById("q-guests").value;
+        document.getElementById("book").scrollIntoView();
+        document.getElementById("b-name").focus({ preventScroll: true });
+      });
+    })();
+  </script>
+</body>
+</html>
